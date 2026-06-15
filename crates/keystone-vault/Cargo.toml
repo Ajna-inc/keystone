@@ -1,0 +1,20 @@
+[package]
+name = "keystone-vault"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "HashiCorp Vault + OpenBao Transit Signer for keystone."
+categories = ["cryptography", "asynchronous"]
+keywords = ["vault", "openbao", "transit", "signer"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "hash"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "macros"] }
+zeroize = { workspace = true }

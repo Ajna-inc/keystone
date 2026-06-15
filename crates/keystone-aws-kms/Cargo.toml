@@ -1,0 +1,17 @@
+[package]
+name = "keystone-aws-kms"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "AWS KMS Signer for keystone. Signs in the cloud; keys never leave AWS KMS."
+categories = ["cryptography", "asynchronous"]
+keywords = ["aws", "kms", "signer", "hsm", "cloud"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "hash"] }
+aws-sdk-kms = { version = "1", default-features = false, features = ["rt-tokio", "rustls"] }
+aws-config = { version = "1", default-features = false, features = ["rt-tokio", "rustls", "behavior-version-latest"] }
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "macros"] }

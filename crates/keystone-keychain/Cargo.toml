@@ -1,0 +1,17 @@
+[package]
+name = "keystone-keychain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "macOS Keychain Signer for keystone."
+categories = ["cryptography", "hardware-support"]
+keywords = ["macos", "keychain", "signer", "apple"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"

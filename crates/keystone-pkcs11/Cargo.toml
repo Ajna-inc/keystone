@@ -1,0 +1,27 @@
+[package]
+name = "keystone-pkcs11"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "PKCS#11 (HSM / SoftHSM / AWS CloudHSM / Luna / YubiHSM) Signer for keystone."
+categories = ["cryptography", "hardware-support"]
+keywords = ["pkcs11", "hsm", "cryptoki", "signer", "cloudhsm"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "hash"] }
+cryptoki = "0.12"
+zeroize = { workspace = true }
+# k256 for proper low-s normalization — replaces the hand-rolled 256-bit
+# integer math that the audit flagged as fragile.
+k256 = { workspace = true }
+# OnceCell lets the Pkcs11 module context initialize exactly once per
+# Signer (PKCS#11 v2.40 §6.5.5 mandates one C_Initialize per process).
+once_cell = "1.19"
+# We also need the OID for curve params validation.
+const-oid = { version = "0.9", features = ["db"] }
+
+[dev-dependencies]
+hex = "0.4"

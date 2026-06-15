@@ -1,0 +1,22 @@
+[package]
+name = "keystone-napi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "NAPI-RS native Node addon for keystone."
+categories = ["cryptography"]
+keywords = ["node", "napi", "crypto", "post-quantum"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "pq", "classical", "aead", "kdf", "mac", "hash"] }
+napi = { version = "2", default-features = false, features = ["napi8"] }
+napi-derive = "2"
+
+[build-dependencies]
+napi-build = "2"

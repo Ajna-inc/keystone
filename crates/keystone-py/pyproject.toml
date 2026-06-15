@@ -1,0 +1,20 @@
+[build-system]
+requires = ["maturin>=1.6,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "keystone"
+version = "0.1.0"
+description = "Algorithm-agnostic crypto (ML-DSA, ML-KEM, Ed25519, X25519, secp256k1, AES-GCM, ChaCha20-Poly1305, HKDF, HMAC, SHA-2/3) for Python."
+license = { text = "Apache-2.0" }
+authors = [{ name = "Keystone Labs", email = "hello@keystone.dev" }]
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+]
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+module-name = "keystone"

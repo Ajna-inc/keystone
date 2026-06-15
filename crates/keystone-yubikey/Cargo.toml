@@ -1,0 +1,23 @@
+[package]
+name = "keystone-yubikey"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "YubiKey PIV Signer for keystone (no OpenSC required)."
+categories = ["cryptography", "hardware-support"]
+keywords = ["yubikey", "piv", "signer", "hsm", "smartcard"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "hash"] }
+yubikey = { version = "0.8", default-features = false }
+der = { version = "0.7", features = ["alloc"] }
+zeroize = { workspace = true }
+# RSA PKCS#1 v1.5 DigestInfo encoder for the YubiKey RSA path.
+rsa = { workspace = true }
+sha2 = { workspace = true }
+
+[features]
+default = []

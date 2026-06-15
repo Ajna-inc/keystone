@@ -1,0 +1,24 @@
+[package]
+name = "keystone-tpm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "TPM 2.0 Signer for keystone (TSS 2.0 ESAPI)."
+categories = ["cryptography", "hardware-support"]
+keywords = ["tpm", "tpm2", "signer", "tss"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "hash"] }
+# TPM 2.0 bindings via the TCG TSS ESAPI Rust wrapper. Requires the
+# system to have a TPM device (`/dev/tpm0`) and `tpm2-tss` libraries
+# installed at build time.
+tss-esapi = { version = "7", default-features = false, optional = true }
+
+[features]
+default = []
+# Gate the TPM dep behind a feature flag so workspaces without
+# tpm2-tss installed can still build the rest of keystone.
+enabled = ["dep:tss-esapi"]

@@ -1,0 +1,59 @@
+namespace keystone_uniffi {
+    string version();
+
+    [Throws=CryptoError]
+    KeyPair sign_generate(string algorithm);
+
+    [Throws=CryptoError]
+    bytes sign(string algorithm, bytes secret_key, bytes message);
+
+    [Throws=CryptoError]
+    boolean verify(string algorithm, bytes public_key, bytes message, bytes signature);
+
+    [Throws=CryptoError]
+    KeyPair kem_generate(string algorithm);
+
+    [Throws=CryptoError]
+    Encapsulated kem_encapsulate(string algorithm, bytes peer_public_key);
+
+    [Throws=CryptoError]
+    bytes kem_decapsulate(string algorithm, bytes secret_key, bytes ciphertext);
+
+    [Throws=CryptoError]
+    bytes aead_seal(string algorithm, bytes key, bytes nonce, bytes aad, bytes plaintext);
+
+    [Throws=CryptoError]
+    bytes aead_open(string algorithm, bytes key, bytes nonce, bytes aad, bytes ciphertext);
+
+    bytes sha256(bytes data);
+
+    [Throws=CryptoError]
+    bytes hmac_sha256(bytes key, bytes data);
+
+    [Throws=CryptoError]
+    bytes hkdf_sha256(bytes salt, bytes ikm, bytes info, u32 length);
+};
+
+dictionary KeyPair {
+    string algorithm;
+    bytes public_key;
+    bytes secret_key;
+};
+
+dictionary Encapsulated {
+    bytes ciphertext;
+    bytes shared_secret;
+};
+
+[Error]
+enum CryptoError {
+    "UnknownAlgorithm",
+    "AlgorithmDisabled",
+    "AlgorithmNotSupported",
+    "InvalidKey",
+    "InvalidSignature",
+    "InvalidCiphertext",
+    "DecryptionFailed",
+    "RngFailure",
+    "Backend",
+};

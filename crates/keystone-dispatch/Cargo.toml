@@ -1,0 +1,43 @@
+[package]
+name = "keystone-dispatch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "URI-scheme dispatch for keystone Signer providers (Sigstore-style)."
+categories = ["cryptography"]
+keywords = ["signer", "dispatch", "uri", "kms"]
+
+[features]
+default = ["software"]
+software         = []
+pkcs11           = ["dep:keystone-pkcs11"]
+aws-kms          = ["dep:keystone-aws-kms"]
+gcp-kms          = ["dep:keystone-gcp-kms"]
+azure-kv         = ["dep:keystone-azure-kv"]
+secure-mobile    = ["dep:keystone-secure-mobile"]
+yubikey          = ["dep:keystone-yubikey"]
+tpm              = ["dep:keystone-tpm"]
+vault            = ["dep:keystone-vault"]
+keychain         = ["dep:keystone-keychain"]
+ssh-agent        = ["dep:keystone-ssh-agent"]
+all-backends     = [
+    "software", "pkcs11", "aws-kms", "gcp-kms", "azure-kv",
+    "secure-mobile", "yubikey", "vault", "keychain", "ssh-agent",
+]
+
+[dependencies]
+keystone-core           = { path = "../keystone-core", default-features = false, features = ["std", "alloc"] }
+keystone-pkcs11         = { path = "../keystone-pkcs11", optional = true }
+keystone-aws-kms        = { path = "../keystone-aws-kms", optional = true }
+keystone-gcp-kms        = { path = "../keystone-gcp-kms", optional = true }
+keystone-azure-kv       = { path = "../keystone-azure-kv", optional = true }
+keystone-secure-mobile  = { path = "../keystone-secure-mobile", optional = true }
+keystone-yubikey        = { path = "../keystone-yubikey", optional = true }
+keystone-tpm            = { path = "../keystone-tpm", optional = true }
+keystone-vault          = { path = "../keystone-vault", optional = true }
+keystone-keychain       = { path = "../keystone-keychain", optional = true }
+keystone-ssh-agent      = { path = "../keystone-ssh-agent", optional = true }
+zeroize                 = { workspace = true }

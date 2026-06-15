@@ -1,0 +1,68 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/keystone-core",
+    "crates/keystone-pkcs11",
+    "crates/keystone-aws-kms",
+    "crates/keystone-gcp-kms",
+    "crates/keystone-azure-kv",
+    "crates/keystone-secure-mobile",
+    "crates/keystone-dispatch",
+    "crates/keystone-wasm",
+    "crates/keystone-napi",
+    "crates/keystone-py",
+    "crates/keystone-uniffi",
+    "crates/keystone-yubikey",
+    "crates/keystone-tpm",
+    "crates/keystone-vault",
+    "crates/keystone-keychain",
+    "crates/keystone-ssh-agent",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/ajna-inc/keystone"
+authors = ["Keystone Labs <hello@keystone.dev>"]
+
+[workspace.dependencies]
+# RustCrypto post-quantum
+ml-dsa = { version = "0.1", default-features = false, features = ["alloc"] }
+ml-kem = { version = "0.3", default-features = false, features = ["alloc"] }
+
+# RustCrypto classical
+ed25519-dalek = { version = "2", default-features = false, features = ["alloc", "zeroize"] }
+x25519-dalek = { version = "2", default-features = false, features = ["alloc", "zeroize", "static_secrets"] }
+k256 = { version = "0.13", default-features = false, features = ["alloc", "ecdsa"] }
+p256 = { version = "0.13", default-features = false, features = ["alloc", "ecdsa", "ecdh"] }
+p384 = { version = "0.13", default-features = false, features = ["alloc", "ecdsa", "ecdh"] }
+rsa = { version = "0.9", default-features = false, features = ["std", "pkcs5", "sha2"] }
+slh-dsa = { version = "0.2.0-rc.5" }
+hpke = { version = "0.13", default-features = false, features = ["alloc", "x25519"] }
+
+# RustCrypto symmetric
+aes-gcm = { version = "0.10", default-features = false, features = ["alloc", "aes"] }
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+
+# RustCrypto KDF / MAC / hash
+hkdf = { version = "0.12", default-features = false }
+hmac = { version = "0.12", default-features = false }
+sha2 = { version = "0.10", default-features = false }
+sha3 = { version = "0.10", default-features = false }
+
+# Utility
+# getrandom feeds OS randomness directly so we don't have to pin a rand_core version —
+# each RustCrypto crate brings its own and we just provide seed bytes.
+getrandom = { version = "0.3", default-features = false, features = ["std"] }
+# rand_core 0.10 matches what ml-kem 0.3 uses, so the CryptoRng trait
+# bound on Encapsulate::encapsulate_with_rng resolves to the same trait.
+rand_core = { version = "0.10", default-features = false }
+# rsa 0.9 still uses rand_core 0.6.x, aliased here so we can hand
+# it a compatible OsRng without conflict with the 0.10 used by ml-kem.
+rand_core_06 = { package = "rand_core", version = "0.6", features = ["getrandom"] }
+# hpke 0.13 uses rand_core 0.9 with its own OsRng.
+rand_core_09 = { package = "rand_core", version = "0.9", features = ["os_rng"] }
+subtle = { version = "2.5", default-features = false }
+zeroize = { version = "1.7", default-features = false, features = ["zeroize_derive"] }

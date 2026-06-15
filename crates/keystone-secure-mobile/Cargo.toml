@@ -1,0 +1,15 @@
+[package]
+name = "keystone-secure-mobile"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Trait stub for Secure Enclave (iOS) / StrongBox (Android) signing — implementation lands in the host RN/Swift/Kotlin app."
+categories = ["cryptography", "hardware-support"]
+keywords = ["secure-enclave", "strongbox", "mobile", "signer"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc"] }
+getrandom = { workspace = true }

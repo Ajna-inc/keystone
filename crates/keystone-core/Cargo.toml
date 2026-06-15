@@ -1,0 +1,71 @@
+[package]
+name = "keystone-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Algorithm-agnostic Signer + Kem traits backed by RustCrypto. Pure Rust, no_std-friendly, WASM-clean."
+categories = ["cryptography", "no-std"]
+keywords = ["cryptography", "post-quantum", "ml-dsa", "ml-kem", "signer"]
+
+[features]
+default = ["std", "pq", "classical", "aead", "kdf", "mac", "hash"]
+
+std = ["alloc"]
+alloc = []
+
+# Algorithm-family groupings (toggle whole classes off if you don't need them)
+pq          = ["pq-mldsa", "pq-mlkem", "pq-slhdsa"]
+classical   = ["classic-ed25519", "classic-x25519", "classic-secp256k1", "classic-p256", "classic-p384", "classic-rsa"]
+aead        = ["aead-aes-gcm", "aead-chacha20"]
+kdf         = ["kdf-hkdf"]
+mac         = ["mac-hmac"]
+hash        = ["hash-sha2", "hash-sha3"]
+hpke-suite  = ["dep:hpke", "dep:rand_core_09", "classic-x25519", "kdf-hkdf", "aead", "hash-sha2"]
+
+# Fine-grained: each primitive can be opted out individually
+pq-mldsa          = ["dep:ml-dsa"]
+pq-mlkem          = ["dep:ml-kem"]
+pq-slhdsa         = ["dep:slh-dsa"]
+classic-ed25519   = ["dep:ed25519-dalek"]
+classic-x25519    = ["dep:x25519-dalek"]
+classic-secp256k1 = ["dep:k256"]
+classic-p256      = ["dep:p256"]
+classic-p384      = ["dep:p384"]
+classic-rsa       = ["dep:rsa", "dep:rand_core_06"]
+aead-aes-gcm      = ["dep:aes-gcm"]
+aead-chacha20     = ["dep:chacha20poly1305"]
+kdf-hkdf          = ["dep:hkdf"]
+mac-hmac          = ["dep:hmac"]
+hash-sha2         = ["dep:sha2"]
+hash-sha3         = ["dep:sha3"]
+
+[dependencies]
+ml-dsa            = { workspace = true, optional = true }
+ml-kem            = { workspace = true, optional = true }
+slh-dsa           = { workspace = true, optional = true }
+ed25519-dalek     = { workspace = true, optional = true }
+x25519-dalek      = { workspace = true, optional = true }
+k256              = { workspace = true, optional = true }
+p256              = { workspace = true, optional = true }
+p384              = { workspace = true, optional = true }
+rsa               = { workspace = true, optional = true }
+rand_core_06      = { workspace = true, optional = true }
+rand_core_09      = { workspace = true, optional = true }
+hpke              = { workspace = true, optional = true }
+aes-gcm           = { workspace = true, optional = true }
+chacha20poly1305  = { workspace = true, optional = true }
+hkdf              = { workspace = true, optional = true }
+hmac              = { workspace = true, optional = true }
+sha2              = { workspace = true, optional = true }
+sha3              = { workspace = true, optional = true }
+
+getrandom = { workspace = true }
+rand_core = { workspace = true }
+subtle    = { workspace = true }
+zeroize   = { workspace = true }
+
+[dev-dependencies]
+hex = "0.4"

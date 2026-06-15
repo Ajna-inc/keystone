@@ -1,0 +1,16 @@
+[package]
+name = "keystone-ssh-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "OpenSSH agent Signer for keystone."
+categories = ["cryptography", "authentication"]
+keywords = ["ssh", "ssh-agent", "signer", "openssh"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc"] }
+ssh-agent-client-rs = "1"
+ssh-key = { version = "0.6", default-features = false, features = ["alloc"] }

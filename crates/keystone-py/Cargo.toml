@@ -1,0 +1,20 @@
+[package]
+name = "keystone-py"
+version.workspace = true
+# PyO3 0.22 macros emit pre-2024 unsafe-fn body syntax; pin to 2021.
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "PyO3 Python bindings for keystone. Build wheels with maturin."
+categories = ["cryptography"]
+keywords = ["python", "pyo3", "crypto", "post-quantum"]
+
+[lib]
+name = "keystone"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "pq", "classical", "aead", "kdf", "mac", "hash"] }
+pyo3 = { version = "0.22", features = ["extension-module"] }

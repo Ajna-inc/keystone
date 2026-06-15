@@ -1,0 +1,25 @@
+[package]
+name = "keystone-uniffi"
+version.workspace = true
+# UniFFI 0.28 emits #[no_mangle] without the 2024-required unsafe wrapper,
+# so this crate pins to 2021 until uniffi catches up.
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "UniFFI scaffolding for Swift + Kotlin + Python bindings (one .udl)."
+categories = ["cryptography"]
+keywords = ["uniffi", "swift", "kotlin", "ffi"]
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+name = "keystone_uniffi"
+
+[dependencies]
+keystone-core = { path = "../keystone-core", default-features = false, features = ["std", "alloc", "pq", "classical", "aead", "kdf", "mac", "hash"] }
+uniffi = "0.28"
+thiserror = "1"
+
+[build-dependencies]
+uniffi = { version = "0.28", features = ["build"] }
